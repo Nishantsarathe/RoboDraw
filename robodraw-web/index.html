@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff8ec" />
+  <meta name="description" content="Choose a picture or type words for the RoboDraw drawing robot." />
+  <title>RoboDraw | Draw pictures or type words!</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="RoboDraw home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M13 17h22a5 5 0 0 1 5 5v13a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V22a5 5 0 0 1 5-5Z"/><path d="M24 8v8M19 8h10M16 27h.1M32 27h.1M17 34q7 6 14 0M4 25h4M40 25h4"/></svg>
+        </span>
+        <span class="brand-copy"><strong>RoboDraw</strong><small>Draw pictures or type words!</small></span>
+      </a>
+      <div class="topbar-right">
+        <div class="connection-pill"><span class="status-dot"></span><span>Robot setup next</span></div>
+        <span class="top-label">KIDS DRAWING STUDIO</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="welcome-section">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="sparkle">✦</span> YOUR LITTLE WRITING STUDIO</div>
+          <h1>Your words,<br /><span>written by a robot!</span></h1>
+          <p>Choose a picture or type your name. RoboDraw makes creativity easy!</p>
+          <div class="welcome-tags"><span>✏️ Just type</span><span>🌈 See a preview</span><span>🤖 Robot writes it</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sun"></div>
+          <div class="hero-paper"><svg viewBox="0 0 260 180"><path d="M53 62 L83 62 L53 112 L86 112 M105 112 L105 62 L138 112 L138 62 M160 62 L192 62 L160 112 L195 112"/><path d="M207 62 L207 112"/></svg></div>
+          <span class="hero-star star-one">✦</span><span class="hero-star star-two">✧</span><span class="hero-pencil">✎</span>
+        </div>
+      </section>
+
+      <nav class="mode-switch" aria-label="Choose what to create">
+        <button class="mode-tab active" id="drawModeBtn" type="button">🎨 Draw a picture</button>
+        <button class="mode-tab" id="typeModeBtn" type="button">⌨️ Type something</button>
+      </nav>
+
+      <section class="drawing-area" id="drawingArea" aria-label="Choose or upload a drawing">
+        <section class="panel drawing-library">
+          <div class="section-heading"><div><span class="section-kicker">STEP 1 · PICK A PICTURE</span><h2>What would you like to draw?</h2></div></div>
+          <p class="drawing-intro">Choose a picture or upload one. We turn it into a black-line drawing for the pen.</p>
+          <div class="drawing-categories" role="group" aria-label="Drawing categories">
+            <button class="category-chip active" data-category="all" type="button">All</button>
+            <button class="category-chip" data-category="animals" type="button">🐾 Animals</button>
+            <button class="category-chip" data-category="nature" type="button">🌼 Nature</button>
+            <button class="category-chip" data-category="space" type="button">🚀 Space</button>
+            <button class="category-chip" data-category="shapes" type="button">⭐ Shapes</button>
+          </div>
+          <div class="drawing-cards" id="drawingCards">
+            <button class="drawing-card selected" data-drawing="cat" data-category="animals" type="button"><span class="drawing-thumb" aria-hidden="true"></span><strong>Happy cat</strong></button>
+            <button class="drawing-card" data-drawing="butterfly" data-category="nature" type="button"><span class="drawing-thumb" aria-hidden="true"></span><strong>Butterfly</strong></button>
+            <button class="drawing-card" data-drawing="rocket" data-category="space" type="button"><span class="drawing-thumb" aria-hidden="true"></span><strong>Rocket</strong></button>
+            <button class="drawing-card" data-drawing="flower" data-category="nature" type="button"><span class="drawing-thumb" aria-hidden="true"></span><strong>Flower</strong></button>
+            <button class="drawing-card" data-drawing="star" data-category="shapes" type="button"><span class="drawing-thumb" aria-hidden="true"></span><strong>Star</strong></button>
+            <button class="drawing-card" data-drawing="fish" data-category="animals" type="button"><span class="drawing-thumb" aria-hidden="true"></span><strong>Fish</strong></button>
+          </div>
+          <label class="upload-drawing" for="imageUpload"><span>＋</span><span><strong>Upload your own picture</strong><small>PNG, JPG or SVG · simple pictures work best</small></span><input id="imageUpload" type="file" accept="image/png,image/jpeg,image/svg+xml" /></label>
+        </section>
+        <aside class="panel drawing-preview-panel">
+          <div class="section-heading"><div><span class="section-kicker">STEP 2 · PREVIEW</span><h2>Your picture</h2></div><span class="ready-chip">Pen preview</span></div>
+          <div class="picture-paper" id="picturePaper"><div class="picture-art" id="pictureArt" aria-label="Black-line pen drawing preview"></div></div>
+          <div class="drawing-selected-name" id="drawingSelectedName">Happy cat</div>
+          <div class="size-section"><div class="control-label"><strong>Choose drawing size</strong><span>Small / medium / large</span></div><div class="size-options" role="group" aria-label="Picture size"><button class="size-option" data-picture-size="small" type="button">Small</button><button class="size-option active" data-picture-size="medium" type="button">Medium</button><button class="size-option" data-picture-size="large" type="button">Large</button></div></div>
+          <button class="button button-draw" id="preparePictureBtn" type="button">Prepare picture</button>
+          <div class="robot-hint"><span class="hint-icon">🤖</span><span>This is a black-line preview, like the robot will draw with a pen. Robot movement will be enabled after calibration and path conversion.</span></div>
+        </aside>
+      </section>
+
+      <section class="writer-grid" id="typingArea" aria-label="Type a message and preview it" hidden>
+        <section class="writer-panel panel">
+          <div class="section-heading">
+            <div><span class="section-kicker">STEP 1 · YOUR WORDS</span><h2>What shall I write?</h2></div>
+            <span class="count-chip" id="characterCount">0 / 12</span>
+          </div>
+          <label class="input-label" for="wordInput">Type a letter, name or short word</label>
+          <input id="wordInput" class="word-input" type="text" maxlength="12" placeholder="e.g. HELLO" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+          <p class="input-help">Use letters A–Z, numbers and spaces. We will write in easy-to-read capital letters.</p>
+
+          <div class="quick-words">
+            <span class="quick-label">Try one:</span>
+            <button type="button" class="word-chip" data-word="HELLO">HELLO</button>
+            <button type="button" class="word-chip" data-word="ROBOT">ROBOT</button>
+            <button type="button" class="word-chip" data-word="SMILE">SMILE</button>
+          </div>
+
+          <div class="size-section">
+            <div class="control-label"><strong>Choose writing size</strong><span>Change the preview size</span></div>
+            <div class="size-options" role="group" aria-label="Writing size">
+              <button class="size-option" data-size="small" type="button"><span class="size-icon small-icon"></span>Small</button>
+              <button class="size-option active" data-size="medium" type="button"><span class="size-icon medium-icon"></span>Medium</button>
+              <button class="size-option" data-size="large" type="button"><span class="size-icon large-icon"></span>Large</button>
+            </div>
+          </div>
+
+          <div class="writer-actions">
+            <button class="button button-clear" id="clearBtn" type="button">Clear</button>
+            <button class="button button-preview" id="previewBtn" type="button">✨ Make my preview</button>
+          </div>
+          <div class="friendly-note"><span>💡</span><span>Tip: Start with one big letter. Then try writing your name!</span></div>
+        </section>
+
+        <aside class="preview-panel panel">
+          <div class="section-heading preview-heading">
+            <div><span class="section-kicker">STEP 2 · LOOK AT YOUR WORK</span><h2>Writing preview</h2></div>
+            <span class="ready-chip"><span></span> Preview</span>
+          </div>
+          <div class="paper-wrap">
+            <div class="paper" id="paper" aria-label="Writing preview paper">
+              <div class="paper-corner corner-tl"></div><div class="paper-corner corner-br"></div>
+              <svg id="textPreview" viewBox="0 0 200 120" role="img" aria-label="Your typed writing preview">
+                <text x="100" y="67" text-anchor="middle" class="placeholder-text">TYPE SOMETHING!</text>
+              </svg>
+            </div>
+            <div class="paper-caption"><span>✍️</span><span id="previewCaption">Your writing will appear here</span><span class="caption-size" id="previewSizeLabel">Medium</span></div>
+          </div>
+
+          <div class="preview-stats">
+            <div><strong id="strokeCount">0</strong><span>pen strokes</span></div>
+            <div><strong id="letterCount">0</strong><span>characters</span></div>
+            <div><strong id="lineCount">1</strong><span>writing line</span></div>
+          </div>
+
+          <button class="button button-draw" id="prepareBtn" type="button" disabled>Prepare writing paths</button>
+          <button class="download-link" id="downloadBtn" type="button" disabled>Save stroke data for testing ↓</button>
+          <div class="robot-hint"><span class="hint-icon">🤖</span><span>Robot movement is not enabled yet. First we will check the printed arms, measure the drawing area and calibrate the servos.</span></div>
+        </aside>
+      </section>
+
+      <section class="how-section">
+        <div class="how-title"><span class="section-kicker">THREE LITTLE STEPS</span><h2>Writing is easy!</h2></div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-number">1</div><div class="step-emoji">⌨️</div><strong>Type your words</strong><p>Enter one letter, your name or a short message.</p></article>
+          <article class="step-card"><div class="step-number">2</div><div class="step-emoji">👀</div><strong>Check the preview</strong><p>See how your writing will look on the paper.</p></article>
+          <article class="step-card"><div class="step-number">3</div><div class="step-emoji">🤖</div><strong>Let RoboDraw write</strong><p>Robot drawing will be unlocked after setup and testing.</p></article>
+        </div>
+      </section>
+
+      <footer class="footer"><span class="footer-mark">✦</span> Made for curious minds and creative hands. <span>RoboDraw Studio</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
